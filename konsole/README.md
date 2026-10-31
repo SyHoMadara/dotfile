@@ -135,10 +135,10 @@ In the profile editor, open **Appearance → Complex Text Layout** and find **Bi
 ```ini
 [Terminal Features]
 BidiRenderingEnabled=true
-BidiLineLTR=true
+BidiLineLTR=false
 ```
 
-`BidiLineLTR=true` keeps the overall shell line left-to-right while allowing Persian text to be reordered inside it. Set it to `false` if you want each line's direction determined by its content; test mixed Persian/English commands after making that change.
+`BidiLineLTR=false` lets each line follow its first strongly directional character. A line that starts with Persian will therefore be right-to-left, while a line that starts with English remains left-to-right. This usually makes mixed Persian and English output read more naturally. Terminal cursor movement and command editing can still feel unusual on right-to-left lines.
 
 ### Save customizations back to this repository
 

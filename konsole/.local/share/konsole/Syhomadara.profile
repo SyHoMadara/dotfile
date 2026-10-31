@@ -16,4 +16,4 @@ ScrollBarPosition=2
 
 [Terminal Features]
 BidiRenderingEnabled=true
-BidiLineLTR=true
+BidiLineLTR=false
