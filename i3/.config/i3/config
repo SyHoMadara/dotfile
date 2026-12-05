@@ -190,9 +190,15 @@ bar {
 }
 
 exec_always --no-startup-id setxkbmap -layout us,ir -option '' -option grp:win_space_toggle
+exec --no-startup-id xxkb
 
 # Hide and restore windows using the scratchpad.
 bindsym $mod+h move scratchpad
 bindsym $mod+minus scratchpad show
 
 bindsym Mod4+l exec --no-startup-id i3lock -k
+
+# Select an area to capture.
+bindsym --release Print exec --no-startup-id flameshot gui
+
+bindsym Mod4+grave exec --no-startup-id ~/.config/i3/cycle-app-windows

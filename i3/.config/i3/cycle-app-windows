@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+tree=$(i3-msg -r -t get_tree)
+next_id=$(jq -r '
+    def descendants: recurse(.nodes[]?, .floating_nodes[]?);
+
+    descendants
+    | select(.type == "workspace" and .name != "__i3_scratch")
+    | [descendants | select(.window != null)] as $windows
+    | ($windows[] | select(.focused)) as $focused
+    | ($focused.window_properties.class // "") as $class
+    | select($class != "")
+    | [$windows[] | select(.window_properties.class == $class) | .id] as $matches
+    | select(($matches | length) > 1)
+    | ($matches | index($focused.id)) as $current
+    | $matches[($current + 1) % ($matches | length)]
+' <<JSON
+$tree
+JSON
+)
+
+if [ -n "$next_id" ]; then
+    i3-msg -r "[con_id=$next_id] focus" | jq -e 'all(.[]; .success)' >/dev/null
+fi
