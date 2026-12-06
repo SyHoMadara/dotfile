@@ -62,6 +62,10 @@ bindsym $mod+d exec --no-startup-id dmenu_run
 # .desktop file. It is a wrapper around dmenu, so you need that installed.
 # bindcode $mod+40 exec --no-startup-id i3-dmenu-desktop
 
+# Clipboard history.
+exec --no-startup-id copyq
+bindsym --release Mod4+v exec --no-startup-id copyq menu
+
 # Show windows on the current workspace.
 bindsym --release Mod1+Tab exec --no-startup-id rofi -modes windowcd -show windowcd
 

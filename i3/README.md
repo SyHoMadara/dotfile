@@ -5,7 +5,7 @@
 ## نصب روی Arch Linux
 
 ```sh
-sudo pacman -S i3-wm xorg-server xorg-setxkbmap i3status i3lock xss-lock dmenu xxkb jq rofi polybar networkmanager-dmenu
+sudo pacman -S i3-wm xorg-server xorg-setxkbmap i3status i3lock xss-lock dmenu xxkb jq rofi polybar networkmanager-dmenu copyq
 ```
 
 برای اجرای خودکار برنامه‌های XDG از `dex` و برای آیکن NetworkManager از `network-manager-applet` استفاده می‌شود. کلیدهای صدا به `pactl` و یک سرور صوتی سازگار مثل PipeWire با `pipewire-pulse` نیاز دارند.
