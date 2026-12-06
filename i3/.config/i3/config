@@ -62,6 +62,9 @@ bindsym $mod+d exec --no-startup-id dmenu_run
 # .desktop file. It is a wrapper around dmenu, so you need that installed.
 # bindcode $mod+40 exec --no-startup-id i3-dmenu-desktop
 
+# Show windows on the current workspace.
+bindsym --release Mod1+Tab exec --no-startup-id rofi -modes windowcd -show windowcd
+
 # change focus
 bindsym $mod+j focus left
 bindsym $mod+k focus down
@@ -183,11 +186,7 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
-# Start i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available)
-bar {
-        status_command i3status
-}
+exec --no-startup-id polybar --reload -c ~/.config/polybar/docky/config.ini main
 
 exec_always --no-startup-id setxkbmap -layout us,ir -option '' -option grp:win_space_toggle
 exec --no-startup-id xxkb

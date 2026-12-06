@@ -5,7 +5,7 @@
 ## نصب روی Arch Linux
 
 ```sh
-sudo pacman -S i3-wm xorg-server xorg-setxkbmap i3status i3lock xss-lock dmenu xxkb jq
+sudo pacman -S i3-wm xorg-server xorg-setxkbmap i3status i3lock xss-lock dmenu xxkb jq rofi polybar networkmanager-dmenu
 ```
 
 برای اجرای خودکار برنامه‌های XDG از `dex` و برای آیکن NetworkManager از `network-manager-applet` استفاده می‌شود. کلیدهای صدا به `pactl` و یک سرور صوتی سازگار مثل PipeWire با `pipewire-pulse` نیاز دارند.
@@ -27,6 +27,72 @@ install -m 755 i3/.config/i3/cycle-app-windows ~/.config/i3/cycle-app-windows
 ```
 
 در صفحهٔ ورود نشست **i3** را انتخاب کن. اگر داخل i3 هستی، با `i3-msg reload` کانفیگ را دوباره بارگذاری کن. برنامه‌های شروع نشست در ورود بعدی اجرا می‌شوند.
+
+## نصب Polybar با تم Docky
+
+نسخهٔ ذخیره‌شدهٔ Docky با پالت **Cyan Dark** بالای صفحه و در تمام عرض نمایش داده می‌شود. از ریشهٔ مخزن اجرا کن. اگر از قبل کانفیگ Docky داری، قبل از کپی از آن پشتیبان بگیر.
+
+نوار درصد مصرف CPU، مقدار رم مصرف‌شده، روشنایی، شارژ باتری و سرعت لحظه‌ای دانلود و آپلود وای‌فای را نشان می‌دهد. روی دستگاه دیگر، اگر ماژولی نمایش داده نشد، نام دستگاه‌ها را در `.config/polybar/docky/modules.ini` بررسی کن. این نسخه از `intel_backlight` برای روشنایی، `BAT0` و `AC0` برای باتری و آداپتور، و `wlan0` برای وای‌فای استفاده می‌کند.
+
+```sh
+mkdir -p ~/.config/polybar/docky ~/.local/share/fonts/polybar-docky
+cp -a i3/.config/polybar/docky/. ~/.config/polybar/docky/
+
+docky_source=https://raw.githubusercontent.com/adi1090x/polybar-themes/7735b96afd72f835c7c909599265fb431886d7c0/fonts
+curl -fL "$docky_source/iosevka_nerd_font.ttf" -o ~/.local/share/fonts/polybar-docky/iosevka_nerd_font.ttf
+curl -fL "$docky_source/feather.ttf" -o ~/.local/share/fonts/polybar-docky/feather.ttf
+fc-cache -f ~/.local/share/fonts/polybar-docky
+```
+
+کانفیگ i3 در ورود بعدی Polybar را خودکار اجرا می‌کند. برای تست دستی قبل از ورود دوباره، این دستور را اجرا کن و برای بستن تست `Ctrl + C` بزن.
+
+```sh
+polybar -c ~/.config/polybar/docky/config.ini main
+```
+
+برای انتخاب رنگ از منوی خود نوار، روی آیکن پر کلیک کن. گزینهٔ **cyan-dark** پس‌زمینهٔ `#1F1F1F` و رنگ تأکیدی `#00ACC1` را اعمال می‌کند. برای اعمال مستقیم پالت از ترمینال داخل i3 بزن:
+
+```sh
+bash ~/.config/polybar/docky/scripts/colors-dark.sh --cyan
+```
+
+### اعمال تغییرات Polybar
+
+برای تغییر رنگ، فایل `colors.ini` و برای تغییر اندازه، موقعیت یا ماژول‌ها، فایل `config.ini` را در پوشهٔ تم فعال زیر `~/.config/polybar/` ویرایش کن. بعد از ذخیره، برای بارگذاری دوباره بزن:
+
+```sh
+polybar-msg cmd restart
+```
+
+اگر تغییر را در نسخهٔ dotfiles انجام دادی، اول فایل ویرایش‌شده را به مسیر متناظر زیر `~/.config/polybar/` کپی کن، بعد دستور بالا را بزن. برای تغییر دستور اجرای Polybar در کانفیگ i3، کانفیگ i3 را کپی کن و یک‌بار از نشست خارج شو و دوباره وارد شو تا دستور شروع نشست اجرا شود.
+
+تم از پروژهٔ [Polybar Themes](https://github.com/adi1090x/polybar-themes/tree/7735b96afd72f835c7c909599265fb431886d7c0/simple/docky) گرفته شده. مجوز اصلی در [پوشهٔ Docky](.config/polybar/docky/LICENSE) قرار دارد.
+
+### امتحان کردن Hack با رنگ Cyan Dark
+
+Hack دو نوار بالا و پایین دارد و از همان فونت Iosevka Nerd Font استفاده می‌کند. اگر مخزن Polybar Themes را در `/tmp/polybar-themes` کلون کرده‌ای، از داخل نشست i3 بزن:
+
+```sh
+mkdir -p ~/.config/polybar/hack
+cp -a /tmp/polybar-themes/simple/hack/. ~/.config/polybar/hack/
+bash ~/.config/polybar/hack/launch.sh
+bash ~/.config/polybar/hack/scripts/colors-dark.sh --cyan
+```
+
+اسکریپت اجرای Hack نوارهای فعال Polybar را می‌بندد و هر دو نوار Hack را باز می‌کند. پالت Cyan Dark در Hack همان رنگ تأکیدی `#00ACC1` را دارد و پس‌زمینه‌اش `#141C21` است.
+
+برای برگشت به Docky در همین نشست بزن:
+
+```sh
+polybar-msg cmd quit
+polybar --reload -c ~/.config/polybar/docky/config.ini main &
+```
+
+برای اجرای دائمی Hack، خط اجرای Docky را در کانفیگ i3 با خط زیر جایگزین کن و یک‌بار از نشست خارج شو و دوباره وارد شو:
+
+```i3
+exec --no-startup-id bash ~/.config/polybar/hack/launch.sh
+```
 
 ## پیش‌فرض دائمی چیدمان کیبورد در Xorg
 
