@@ -10,6 +10,8 @@ Personal Linux desktop and terminal configuration.
 
 The directory layout mirrors paths under your home directory. Run the installation commands in each guide from the repository root. Back up existing configuration before copying it.
 
-## Screenshot
+## Screenshots
 
 ![General](images/general.png)
+
+![Hyprland with Noctalia, Konsole, and Firefox](images/hyprland.png)

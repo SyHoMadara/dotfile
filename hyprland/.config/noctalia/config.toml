@@ -102,6 +102,9 @@ wallpaper_scheme = "m3-content"
 [widget.brightness]
 enabled = false
 
+[widget.clock]
+format = "{:%y/%m/%d %H:%M}"
+
 [widget.control-center]
 glyph = "power"
 

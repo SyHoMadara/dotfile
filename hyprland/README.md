@@ -1,5 +1,7 @@
 # Hyprland
 
+![Hyprland with Noctalia, Konsole, and Firefox](../images/hyprland.png)
+
 Copy the Lua configuration from the repository root:
 
 ```sh
@@ -44,6 +46,7 @@ Alt is the main modifier.
 | Shortcut | Action |
 | --- | --- |
 | Alt + D | Open Hyprlauncher |
+| Tap left Win | Open or close the Noctalia launcher |
 | Alt + W | Toggle a tabbed group for the focused window |
 | Alt + 1–9, Alt + 0 | Switch to workspaces 1–9 and 10 |
 | Alt + arrow keys | Focus a window in that direction. Left and right cycle through tabs first when focused on a group. |
@@ -80,6 +83,7 @@ noctalia config validate
 ```
 
 The snapshot includes the selected palette, full-width bar, widget layout, Control Center, and popup settings. Noctalia loads user config before overrides saved by its Settings app. On an existing setup, Settings overrides in `~/.local/state/noctalia/settings.toml` can take precedence.
+The Noctalia clock uses `{:%y/%m/%d %H:%M}` to display the date and 24-hour time.
 If a community palette is unavailable on a fresh install, open Noctalia Settings and select the palette named by `community_palette` in the saved config.
 
 Hyprland launches Noctalia at the next login. To start it manually in an existing session, run `noctalia`.

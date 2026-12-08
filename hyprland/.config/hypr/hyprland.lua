@@ -316,6 +316,7 @@ if applyGroupColors then
 end
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
+hl.bind("Super_L", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"), { release = true })
 hl.bind(mainMod .. " + W", hl.dsp.group.toggle())
 hl.bind(mainMod .. " + CTRL + left", hl.dsp.group.move_window({ forward = false }))
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.group.move_window({ forward = true }))
