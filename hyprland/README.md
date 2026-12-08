@@ -51,6 +51,7 @@ Alt is the main modifier.
 | Alt + Shift + arrow keys | Move the focused window in that direction, including into or out of a group |
 | Alt + Enter | Open Konsole |
 | Alt + F | Toggle fullscreen for the focused window |
+| Alt + R | Enter resize mode. Use arrow keys to resize and Esc or Enter to exit. |
 | Alt + M | Log out of Hyprland |
 | Print Screen | Select and annotate a screenshot in Flameshot |
 
