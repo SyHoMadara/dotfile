@@ -47,6 +47,7 @@ Alt is the main modifier.
 | Alt + W | Toggle a tabbed group for the focused window |
 | Alt + 1–9, Alt + 0 | Switch to workspaces 1–9 and 10 |
 | Alt + arrow keys | Focus a window in that direction. Left and right cycle through tabs first when focused on a group. |
+| Alt + Ctrl + Left / Right | Move the active tab left or right within its group |
 | Alt + Shift + arrow keys | Move the focused window in that direction, including into or out of a group |
 | Alt + Enter | Open Konsole |
 | Alt + F | Toggle fullscreen for the focused window |

@@ -318,6 +318,8 @@ end
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + CTRL + left", hl.dsp.group.move_window({ forward = false }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.group.move_window({ forward = true }))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("Print", hl.dsp.exec_cmd("QT_QPA_PLATFORM=wayland flameshot gui"), { release = true })
