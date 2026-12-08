@@ -94,6 +94,11 @@ mode = "light"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 
+    [theme.templates.user.hyprland_group_tabs]
+    input_path = "$XDG_CONFIG_HOME/noctalia/templates/group-tabs.lua.tmpl"
+    output_path = "$XDG_CONFIG_HOME/hypr/noctalia-group-tabs.lua"
+    post_hook = "hyprctl reload"
+
 [widget.brightness]
 enabled = false
 

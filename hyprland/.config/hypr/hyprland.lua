@@ -293,7 +293,28 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- i3 shortcuts
 hl.config({ binds = { movefocus_cycles_groupfirst = true } })
-hl.config({ group = { groupbar = { font_size = 12, height = 20 } } })
+hl.config({
+    group = {
+        groupbar = {
+            font_size = 12,
+            font_weight_active = "bold",
+            height = 20,
+            gaps_in = 4,
+            text_padding = 8,
+            gradients = true,
+            gradient_rounding = 10,
+            gradient_round_only_edges = false,
+            indicator_height = 0,
+        },
+    },
+})
+
+-- Noctalia renders these colors when its palette changes.
+local configHome = os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config"
+local applyGroupColors = loadfile(configHome .. "/hypr/noctalia-group-tabs.lua")
+if applyGroupColors then
+    applyGroupColors()
+end
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.group.toggle())

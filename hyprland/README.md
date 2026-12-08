@@ -71,8 +71,9 @@ sudo pacman -S --needed noctalia ttf-jetbrains-mono-nerd
 From the repository root, copy the saved Noctalia configuration:
 
 ```sh
-mkdir -p ~/.config/noctalia
+mkdir -p ~/.config/noctalia/templates
 cp -i hyprland/.config/noctalia/config.toml ~/.config/noctalia/
+cp -i hyprland/.config/noctalia/templates/group-tabs.lua.tmpl ~/.config/noctalia/templates/
 noctalia config validate
 ```
 
@@ -80,6 +81,8 @@ The snapshot includes the selected palette, full-width bar, widget layout, Contr
 If a community palette is unavailable on a fresh install, open Noctalia Settings and select the palette named by `community_palette` in the saved config.
 
 Hyprland launches Noctalia at the next login. To start it manually in an existing session, run `noctalia`.
+
+Noctalia generates `~/.config/hypr/noctalia-group-tabs.lua` when it applies a palette, then reloads Hyprland. The rounded group tabs and their borders follow the current palette. If Noctalia is already running, run `noctalia msg templates-apply` once after copying the files.
 
 To restore the same application icons, install the Candy Icons theme bundled in this repository and select it through GSettings:
 
