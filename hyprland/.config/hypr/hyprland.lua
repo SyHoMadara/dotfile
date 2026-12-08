@@ -102,7 +102,7 @@ hl.env("GDK_DPI_SCALE", "1")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = { top = 4, right = 20, bottom = 20, left = 20 },
 
         border_size = 2,
 
