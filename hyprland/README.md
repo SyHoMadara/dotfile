@@ -47,6 +47,9 @@ Alt is the main modifier.
 | --- | --- |
 | Alt + D | Open Hyprlauncher |
 | Tap left Win | Open or close the Noctalia launcher |
+| Win + V | Open or close Noctalia clipboard history |
+| Win + C | Toggle Noctalia Caffeine (idle inhibitor) |
+| Win + L | Lock the session with Noctalia |
 | Alt + W | Toggle a tabbed group for the focused window |
 | Alt + 1–9, Alt + 0 | Switch to workspaces 1–9 and 10 |
 | Alt + arrow keys | Focus a window in that direction. Left and right cycle through tabs first when focused on a group. |
