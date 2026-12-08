@@ -9,14 +9,24 @@ hyprctl reload
 ```
 
 - **Win + Space** switches between English (US) and Persian. English is the first layout.
-- `GDK_DPI_SCALE=1.3` requests 130% text scaling in GTK applications that honor it. Reopen apps to pick up environment changes.
+- `GDK_DPI_SCALE=1` uses the base text scale in GTK applications that honor it. Reopen apps to pick up environment changes.
 - See [Fontconfig](../fontconfig/README.md) for Vazirmatn and Vazir Code fallback fonts.
+
+## Per-window keyboard layout
+
+Install the layout manager from the AUR:
+
+```sh
+yay -S --needed hyprland-per-window-layout
+```
+
+On login, Hyprland selects the first layout (English) before starting the manager. Use **Win + Space** to change the active window's layout. The manager restores that layout when you return to the window.
 
 ## Display scale
 
-In [hyprland.lua](.config/hypr/hyprland.lua), edit `scale` in the `hl.monitor({ ... })` block under **MONITORS**. The saved setting is `1.05` (105%). Use `1.0` for 100% or `1.2` for 120%. The rule applies to all outputs because `output` is empty.
+In [hyprland.lua](.config/hypr/hyprland.lua), edit `scale` in the `hl.monitor({ ... })` block under **MONITORS**. The saved setting is `1.1` (110%). Use `1.0` for 100% or `1.2` for 120%. The rule applies to all outputs because `output` is empty.
 
-The config sets `debug.disable_scale_checks` to allow 105% on a 1920×1080 display. You can remove that setting when using a scale that produces whole logical pixels, such as 100% or 120% on this display.
+The config sets `debug.disable_scale_checks` to allow 110% on a 1920×1080 display. You can remove that setting when using a scale that produces whole logical pixels, such as 100% or 120% on this display.
 
 For a local change, edit `~/.config/hypr/hyprland.lua`. To keep the change in your dotfiles, update the repository copy too. Apply and verify from a terminal in Hyprland:
 
@@ -40,6 +50,7 @@ Alt is the main modifier.
 | Alt + Shift + arrow keys | Move the focused window in that direction, including into or out of a group |
 | Alt + Enter | Open Konsole |
 | Alt + F | Toggle fullscreen for the focused window |
+| Alt + M | Log out of Hyprland |
 | Print Screen | Select and annotate a screenshot in Flameshot |
 
 For Flameshot on Arch, install the Wayland screenshot portal and its capture tool:
@@ -65,7 +76,7 @@ cp -i hyprland/.config/noctalia/config.toml ~/.config/noctalia/
 noctalia config validate
 ```
 
-The snapshot includes the selected dark palette, full-width bar, widget layout, and Control Center settings. Noctalia loads user config before overrides saved by its Settings app. On an existing setup, Settings overrides in `~/.local/state/noctalia/settings.toml` can take precedence.
+The snapshot includes the selected palette, full-width bar, widget layout, Control Center, and popup settings. Noctalia loads user config before overrides saved by its Settings app. On an existing setup, Settings overrides in `~/.local/state/noctalia/settings.toml` can take precedence.
 If a community palette is unavailable on a fresh install, open Noctalia Settings and select the palette named by `community_palette` in the saved config.
 
 Hyprland launches Noctalia at the next login. To start it manually in an existing session, run `noctalia`.

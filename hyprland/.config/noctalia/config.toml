@@ -1,3 +1,6 @@
+[accessibility]
+ui_scale = 1.1000000089406967
+
 [bar]
 order = [ "hsoein" ]
 
@@ -48,11 +51,11 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 915.0
-    cy = 847.0
+    cx = 872.97705078125
+    cy = 808.3129272460938
     output = "eDP-1"
-    placement_height = 1029.0
-    placement_width = 1829.0
+    placement_height = 982.0
+    placement_width = 1745.0
     rotation = 0.0
     type = "login_box"
 
@@ -74,15 +77,21 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[notification]
+enable_daemon = false
+
+[osd]
+enabled = false
+
 [shell.panel]
 control_center_placement = "floating"
 control_center_position = "top_right"
 
 [theme]
-builtin = "Kanagawa"
-community_palette = "Catppuccin Frappe Lavender"
-mode = "dark"
-source = "community"
+builtin = "Nord"
+community_palette = "Catppuccin Macchiato Lavender"
+mode = "light"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
 [widget.brightness]

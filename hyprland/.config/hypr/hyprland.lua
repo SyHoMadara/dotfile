@@ -27,7 +27,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = 1.05,
+    scale    = 1.1,
 })
 
 
@@ -48,6 +48,8 @@ local menu = "hyprlauncher"
 -- See https://wiki.hypr.land/configuring/core/autostart/
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
+    -- The layout manager learns index zero from the active layout at startup.
+    hl.exec_cmd("command -v hyprland-per-window-layout >/dev/null && hyprctl switchxkblayout all 0 && exec hyprland-per-window-layout")
 end)
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
@@ -69,8 +71,8 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
--- Increase GTK text size without changing the monitor scale.
-hl.env("GDK_DPI_SCALE", "1.3")
+-- Use the base GTK text scale for this session.
+hl.env("GDK_DPI_SCALE", "1")
 
 
 -----------------------
@@ -291,6 +293,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- i3 shortcuts
 hl.config({ binds = { movefocus_cycles_groupfirst = true } })
+hl.config({ group = { groupbar = { font_size = 12, height = 20 } } })
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + W", hl.dsp.group.toggle())
