@@ -5,7 +5,7 @@
 ## نصب روی Arch Linux
 
 ```sh
-sudo pacman -S i3-wm xorg-server xorg-setxkbmap i3status i3lock xss-lock dmenu xxkb jq rofi polybar networkmanager-dmenu copyq
+sudo pacman -S i3-wm xorg-server xorg-setxkbmap xorg-xrdb i3status i3lock xss-lock dmenu xxkb jq rofi polybar networkmanager-dmenu copyq
 ```
 
 برای اجرای خودکار برنامه‌های XDG از `dex` و برای آیکن NetworkManager از `network-manager-applet` استفاده می‌شود. کلیدهای صدا به `pactl` و یک سرور صوتی سازگار مثل PipeWire با `pipewire-pulse` نیاز دارند.
@@ -28,11 +28,17 @@ install -m 755 i3/.config/i3/cycle-app-windows ~/.config/i3/cycle-app-windows
 
 در صفحهٔ ورود نشست **i3** را انتخاب کن. اگر داخل i3 هستی، با `i3-msg reload` کانفیگ را دوباره بارگذاری کن. برنامه‌های شروع نشست در ورود بعدی اجرا می‌شوند.
 
+## بزرگ‌نمایی فونت در X11
+
+فایل `i3/.Xresources` بزرگ‌نمایی فونت را روی **۲۰٪** تنظیم می‌کند. اگر `~/.Xresources` نداری، آن را با `cp i3/.Xresources ~/.Xresources` نصب کن. اگر فایل را از قبل داری، مقدار `Xft.dpi: 115.2` را در همان فایل اضافه یا جایگزین کن.
+
+صفحهٔ ورود GDM با ورود به نشست X11 این فایل را بارگذاری می‌کند. برای اعمال در نشست فعلی، `xrdb -nocpp -merge ~/.Xresources` را بزن و در صورت نیاز برنامه را دوباره باز کن. DPI نوار Docky جداگانه روی `115` تنظیم شده است.
+
 ## نصب Polybar با تم Docky
 
 نسخهٔ ذخیره‌شدهٔ Docky با پالت **Cyan Dark** بالای صفحه و در تمام عرض نمایش داده می‌شود. از ریشهٔ مخزن اجرا کن. اگر از قبل کانفیگ Docky داری، قبل از کپی از آن پشتیبان بگیر.
 
-نوار درصد مصرف CPU، مقدار رم مصرف‌شده، روشنایی، شارژ باتری و سرعت لحظه‌ای دانلود و آپلود وای‌فای را نشان می‌دهد. روی دستگاه دیگر، اگر ماژولی نمایش داده نشد، نام دستگاه‌ها را در `.config/polybar/docky/modules.ini` بررسی کن. این نسخه از `intel_backlight` برای روشنایی، `BAT0` و `AC0` برای باتری و آداپتور، و `wlan0` برای وای‌فای استفاده می‌کند.
+نوار درصد مصرف و دمای CPU، مقدار رم مصرف‌شده، روشنایی، شارژ باتری و سرعت لحظه‌ای دانلود و آپلود وای‌فای را نشان می‌دهد. روی دستگاه دیگر، اگر ماژولی نمایش داده نشد، نام دستگاه‌ها را در `.config/polybar/docky/modules.ini` بررسی کن. این نسخه از `intel_backlight` برای روشنایی، `BAT0` و `AC0` برای باتری و آداپتور، و `wlan0` برای وای‌فای استفاده می‌کند.
 
 برای باز کردن اسلایدر با کلیک روی روشنایی و تنظیمات گرافیکی انرژی با کلیک روی باتری، این بسته‌ها را هم نصب کن:
 
@@ -56,7 +62,7 @@ curl -fL "$docky_source/feather.ttf" -o ~/.local/share/fonts/polybar-docky/feath
 fc-cache -f ~/.local/share/fonts/polybar-docky
 ```
 
-کانفیگ i3 در ورود بعدی Polybar را خودکار اجرا می‌کند. برای تست دستی قبل از ورود دوباره، این دستور را اجرا کن و برای بستن تست `Ctrl + C` بزن.
+کانفیگ i3 در ورود بعدی Docky و نوار تب‌های پایین را خودکار اجرا می‌کند. برای تست دستی قبل از ورود دوباره، این دستور را اجرا کن و برای بستن تست `Ctrl + C` بزن.
 
 ```sh
 polybar -c ~/.config/polybar/docky/config.ini main
@@ -66,6 +72,16 @@ polybar -c ~/.config/polybar/docky/config.ini main
 
 ```sh
 bash ~/.config/polybar/docky/scripts/colors-dark.sh --cyan
+```
+
+### نوار تب‌های پایین
+
+نوار پایین با `tabs.ini` از همان پوشهٔ Docky اجرا می‌شود. در حالت `tabbed`، عنوان‌ها وسط نوار و به ترتیب تب‌های گروه فعلی i3 نمایش داده می‌شوند. روی هر عنوان کلیک کن تا به پنجره بروی. نوار با رویدادهای پنجره و فضای کاری به‌روز می‌شود. فونت عنوان‌های خود i3 روی صفر است تا تب‌های بالا به یک خط باریک تبدیل شوند. برای فونت نوار پایین، [JetBrains Mono Nerd Font را نصب کن](../konsole/README.md#english-and-icons-jetbrains-mono-nerd-font).
+
+برای اجرای دستی نوار پایین در نشست فعلی، اگر از قبل اجرا نشده، بزن:
+
+```sh
+polybar --reload -c ~/.config/polybar/docky/tabs.ini window-tabs
 ```
 
 ### اعمال تغییرات Polybar
