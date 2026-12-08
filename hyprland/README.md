@@ -1,0 +1,88 @@
+# Hyprland
+
+Copy the Lua configuration from the repository root:
+
+```sh
+mkdir -p ~/.config/hypr
+cp -i hyprland/.config/hypr/hyprland.lua ~/.config/hypr/
+hyprctl reload
+```
+
+- **Win + Space** switches between English (US) and Persian. English is the first layout.
+- `GDK_DPI_SCALE=1.3` requests 130% text scaling in GTK applications that honor it. Reopen apps to pick up environment changes.
+- See [Fontconfig](../fontconfig/README.md) for Vazirmatn and Vazir Code fallback fonts.
+
+## Display scale
+
+In [hyprland.lua](.config/hypr/hyprland.lua), edit `scale` in the `hl.monitor({ ... })` block under **MONITORS**. The saved setting is `1.05` (105%). Use `1.0` for 100% or `1.2` for 120%. The rule applies to all outputs because `output` is empty.
+
+The config sets `debug.disable_scale_checks` to allow 105% on a 1920×1080 display. You can remove that setting when using a scale that produces whole logical pixels, such as 100% or 120% on this display.
+
+For a local change, edit `~/.config/hypr/hyprland.lua`. To keep the change in your dotfiles, update the repository copy too. Apply and verify from a terminal in Hyprland:
+
+```sh
+hyprctl reload
+hyprctl monitors
+```
+
+Check the `scale:` line for your display. Monitor scale affects the whole window, including buttons and text. `GDK_DPI_SCALE` above controls GTK text separately.
+
+## i3 shortcuts
+
+Alt is the main modifier.
+
+| Shortcut | Action |
+| --- | --- |
+| Alt + D | Open Hyprlauncher |
+| Alt + W | Toggle a tabbed group for the focused window |
+| Alt + 1–9, Alt + 0 | Switch to workspaces 1–9 and 10 |
+| Alt + arrow keys | Focus a window in that direction. Left and right cycle through tabs first when focused on a group. |
+| Alt + Shift + arrow keys | Move the focused window in that direction, including into or out of a group |
+| Alt + Enter | Open Konsole |
+| Alt + F | Toggle fullscreen for the focused window |
+| Print Screen | Select and annotate a screenshot in Flameshot |
+
+For Flameshot on Arch, install the Wayland screenshot portal and its capture tool:
+
+```sh
+sudo pacman -S --needed flameshot qt6-wayland xdg-desktop-portal-hyprland grim
+systemctl --user restart xdg-desktop-portal.service
+```
+
+## Noctalia
+
+Install Noctalia and the font used by the bar:
+
+```sh
+sudo pacman -S --needed noctalia ttf-jetbrains-mono-nerd
+```
+
+From the repository root, copy the saved Noctalia configuration:
+
+```sh
+mkdir -p ~/.config/noctalia
+cp -i hyprland/.config/noctalia/config.toml ~/.config/noctalia/
+noctalia config validate
+```
+
+The snapshot includes the selected dark palette, full-width bar, widget layout, and Control Center settings. Noctalia loads user config before overrides saved by its Settings app. On an existing setup, Settings overrides in `~/.local/state/noctalia/settings.toml` can take precedence.
+If a community palette is unavailable on a fresh install, open Noctalia Settings and select the palette named by `community_palette` in the saved config.
+
+Hyprland launches Noctalia at the next login. To start it manually in an existing session, run `noctalia`.
+
+To restore the same application icons, install the Candy Icons theme bundled in this repository and select it through GSettings:
+
+```sh
+mkdir -p ~/.local/share/icons
+cp -an gnome/icon/candy-icons ~/.local/share/icons/
+gsettings set org.gnome.desktop.interface icon-theme candy-icons
+```
+
+Use Noctalia Settings to choose a built-in or community palette, or generate colors from your wallpaper. Open **Bar → Bar Widgets** to arrange widgets and group them into capsules. See the [Noctalia documentation](https://docs.noctalia.dev/noctalia/v5.6.0/).
+
+To refresh the snapshot after changing Noctalia settings, run the following from the repository root:
+
+```sh
+noctalia config export merged --credentials omit > hyprland/.config/noctalia/config.toml
+noctalia config validate hyprland/.config/noctalia/config.toml
+```
