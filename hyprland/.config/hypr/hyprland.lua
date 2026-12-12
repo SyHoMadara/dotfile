@@ -70,6 +70,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 
 -- Use the base GTK text scale for this session.
 hl.env("GDK_DPI_SCALE", "1")

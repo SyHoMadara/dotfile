@@ -14,6 +14,24 @@ hyprctl reload
 - `GDK_DPI_SCALE=1` uses the base text scale in GTK applications that honor it. Reopen apps to pick up environment changes.
 - See [Fontconfig](../fontconfig/README.md) for Vazirmatn and Vazir Code fallback fonts.
 
+## Shared SSH agent
+
+On Arch Linux, install GCR and enable its socket once per user.
+
+```sh
+sudo pacman -S --needed gcr-4 openssh
+systemctl --user enable --now gcr-ssh-agent.socket
+```
+
+Hyprland sets `SSH_AUTH_SOCK` to `$XDG_RUNTIME_DIR/gcr/ssh` at login. To use the agent in an existing shell, run the following commands.
+
+```sh
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+ssh-add -l
+```
+
+GCR can list public keys before unlocking them. Run `ssh-add ~/.ssh/id_rsa` to unlock that key explicitly. Terminals sharing the agent can reuse unlocked keys. Server account passwords are separate.
+
 ## Per-window keyboard layout
 
 Install the layout manager from the AUR:
