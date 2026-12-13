@@ -76,7 +76,6 @@ Alt is the main modifier.
 | Alt + Enter | Open Konsole |
 | Alt + F | Toggle fullscreen for the focused window |
 | Alt + R | Enter resize mode. Use arrow keys to resize and Esc or Enter to exit. |
-| Alt + M | Log out of Hyprland |
 | Print Screen | Select and annotate a screenshot in Flameshot |
 
 For Flameshot on Arch, install the Wayland screenshot portal and its capture tool:
